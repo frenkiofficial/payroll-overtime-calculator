@@ -1,0 +1,99 @@
+<!-- Built by @frenkiofficial — https://github.com/frenkiofficial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harbor &amp; Bean — Payroll &amp; Overtime Calculator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div>
+      <h1>Payroll &amp; Overtime Calculator</h1>
+      <p class="subtitle" id="companySubtitle">Harbor &amp; Bean · Neighborhood coffee shop</p>
+    </div>
+  </header>
+
+  <section class="card input-card">
+    <h2>This week's payroll</h2>
+    <p class="hint">Edit the hours in the table and every number updates instantly. Click a row to see that person's payslip. Overtime is 1.5&times; after 40 hours, double time (2&times;) after 50 hours.</p>
+    <div class="actions">
+      <button id="loadSampleBtn" class="btn btn-primary" type="button">Load sample payroll</button>
+      <button id="clearBtn" class="btn btn-secondary" type="button">Clear all</button>
+      <button id="printBtn" class="btn btn-secondary" type="button">Print payslips</button>
+    </div>
+    <p class="notice" id="notice" hidden></p>
+  </section>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat-card">
+      <span class="stat-label">Total gross pay</span>
+      <span class="stat-value" id="statGross">$0.00</span>
+      <span class="stat-note">before deductions</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total tax</span>
+      <span class="stat-value" id="statTax">$0.00</span>
+      <span class="stat-note">progressive brackets</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total net pay</span>
+      <span class="stat-value" id="statNet">$0.00</span>
+      <span class="stat-note">what staff take home</span>
+    </div>
+    <div class="stat-card stat-ot">
+      <span class="stat-label">Overtime hours</span>
+      <span class="stat-value" id="statOt">0 h</span>
+      <span class="stat-note" id="statOtNote">0 h at double time</span>
+    </div>
+  </section>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Employees</h2>
+      <div class="table-wrap">
+        <table class="pay-table">
+          <thead>
+            <tr><th>Employee</th><th>Rate</th><th>Hours</th><th>Reg</th><th>OT</th><th>2×</th><th>Gross</th><th>Tax</th><th>Net</th></tr>
+          </thead>
+          <tbody id="payRows"></tbody>
+        </table>
+      </div>
+
+      <h2 class="section-gap">Add employee</h2>
+      <form id="addForm" class="add-form">
+        <input id="newName" type="text" placeholder="Full name" required>
+        <input id="newRole" type="text" placeholder="Role (e.g. Barista)">
+        <input id="newRate" type="number" min="0.01" step="0.01" placeholder="Hourly rate ($)" required>
+        <input id="newHours" type="number" min="0" max="168" step="1" placeholder="Hours this week" required>
+        <button class="btn btn-primary" type="submit">Add employee</button>
+      </form>
+    </section>
+
+    <section class="card" id="payslipCard">
+      <h2>Payslip</h2>
+      <div id="payslip"></div>
+    </section>
+  </main>
+
+  <section class="card section-gap">
+    <h2>How pay is calculated</h2>
+    <ul class="method">
+      <li><strong>Regular:</strong> first 40 hours at the normal hourly rate.</li>
+      <li><strong>Overtime:</strong> hours 41–50 at 1.5&times; the rate.</li>
+      <li><strong>Double time:</strong> hours over 50 at 2&times; the rate.</li>
+      <li><strong>Tax (progressive):</strong> 10% on the first $500 of gross, 12% on the next $500, 22% above $1,000.</li>
+      <li><strong>Deductions:</strong> health insurance $30/week (flat) + retirement 5% of gross. Net pay = gross &minus; tax &minus; retirement &minus; health.</li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    Built by <a href="https://github.com/frenkiofficial" target="_blank" rel="noopener">@frenkiofficial</a>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
